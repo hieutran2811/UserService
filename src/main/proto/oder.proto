@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.oderservice.grpc";
+option java_outer_classname = "OderProto";
+
+service OderServiceGrpc {
+  rpc CreateOrder (OderRequest) returns (OderResponse);
+}
+
+message OderRequest {
+  string userId = 1;
+  string product = 2;
+}
+
+message OderResponse {
+  string orderId = 1;
+  string status = 2;
+  string userName = 3;
+}

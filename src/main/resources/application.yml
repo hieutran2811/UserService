@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:sqlserver://172.16.10.75:1433;database=DEMO;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: Kt@SDs@!!2o25#
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 10000
+      pool-name: user
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+server:
+  port: 8081
+grpc:
+  server:
+    port: 9091
+  client:
+    user-service:
+      address: 'static://localhost:9092'
+      negotiation-type: plaintext
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
